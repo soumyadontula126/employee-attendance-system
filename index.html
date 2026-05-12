@@ -1,14 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Employee Attendance System</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animated Employee Attendance System</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#667eea,#764ba2);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:30px;
+    }
+
+    .container{
+      width:90%;
+      max-width:900px;
+      background:white;
+      border-radius:20px;
+      padding:30px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      animation:fadeIn 1s ease;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:25px;
+      color:#333;
+      font-size:35px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:15px;
+    }
+
+    thead{
+      background:#6c63ff;
+      color:white;
+    }
+
+    th, td{
+      padding:18px;
+      text-align:center;
+    }
+
+    tbody tr{
+      transition:0.3s;
+    }
+
+    tbody tr:hover{
+      background:#f3f3ff;
+      transform:scale(1.01);
+    }
+
+    .status{
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    button{
+      border:none;
+      padding:10px 18px;
+      margin:5px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:15px;
+      color:white;
+      transition:0.3s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    button:hover{
+      transform:translateY(-3px) scale(1.05);
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button:active{
+      transform:scale(0.95);
+    }
+
+    .present{
+      background:#28a745;
+    }
+
+    .present:hover{
+      background:#1f8a38;
+    }
+
+    .absent{
+      background:#dc3545;
+    }
+
+    .absent:hover{
+      background:#b52a37;
+    }
+
+    .present-status{
+      color:#28a745;
+      animation:pop 0.4s ease;
+    }
+
+    .absent-status{
+      color:#dc3545;
+      animation:pop 0.4s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes pop{
+      0%{
+        transform:scale(0.5);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+  </style>
 </head>
+
 <body>
 
   <div class="container">
-    <h1>Employee Attendance System</h1>
+    <h1>✨ Employee Attendance System ✨</h1>
 
     <table>
       <thead>
@@ -20,14 +157,20 @@
         </tr>
       </thead>
 
-      <tbody id="employeeTable">
+      <tbody>
+
         <tr>
           <td>1</td>
           <td>Akshay</td>
           <td class="status">Not Marked</td>
           <td>
-            <button onclick="markAttendance(this, 'Present')">Present</button>
-            <button class="absent" onclick="markAttendance(this, 'Absent')">Absent</button>
+            <button class="present" onclick="markAttendance(this,'Present')">
+              Present
+            </button>
+
+            <button class="absent" onclick="markAttendance(this,'Absent')">
+              Absent
+            </button>
           </td>
         </tr>
 
@@ -36,8 +179,13 @@
           <td>Riya</td>
           <td class="status">Not Marked</td>
           <td>
-            <button onclick="markAttendance(this, 'Present')">Present</button>
-            <button class="absent" onclick="markAttendance(this, 'Absent')">Absent</button>
+            <button class="present" onclick="markAttendance(this,'Present')">
+              Present
+            </button>
+
+            <button class="absent" onclick="markAttendance(this,'Absent')">
+              Absent
+            </button>
           </td>
         </tr>
 
@@ -46,15 +194,47 @@
           <td>Rahul</td>
           <td class="status">Not Marked</td>
           <td>
-            <button onclick="markAttendance(this, 'Present')">Present</button>
-            <button class="absent" onclick="markAttendance(this, 'Absent')">Absent</button>
+            <button class="present" onclick="markAttendance(this,'Present')">
+              Present
+            </button>
+
+            <button class="absent" onclick="markAttendance(this,'Absent')">
+              Absent
+            </button>
           </td>
         </tr>
+
       </tbody>
     </table>
 
   </div>
 
-  <script src="script.js"></script>
+  <script>
+
+    function markAttendance(button, status){
+
+      let row = button.parentElement.parentElement;
+      let statusCell = row.querySelector(".status");
+
+      statusCell.innerText = status;
+
+      if(status === "Present"){
+        statusCell.classList.remove("absent-status");
+        statusCell.classList.add("present-status");
+
+        row.style.background = "#e8fff0";
+      }
+
+      else{
+        statusCell.classList.remove("present-status");
+        statusCell.classList.add("absent-status");
+
+        row.style.background = "#ffeaea";
+      }
+
+    }
+
+  </script>
+
 </body>
 </html>
