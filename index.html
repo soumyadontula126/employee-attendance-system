@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Attendance System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Employee Attendance System</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="employeeTable">
+        <tr>
+          <td>1</td>
+          <td>Akshay</td>
+          <td class="status">Not Marked</td>
+          <td>
+            <button onclick="markAttendance(this, 'Present')">Present</button>
+            <button class="absent" onclick="markAttendance(this, 'Absent')">Absent</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>2</td>
+          <td>Riya</td>
+          <td class="status">Not Marked</td>
+          <td>
+            <button onclick="markAttendance(this, 'Present')">Present</button>
+            <button class="absent" onclick="markAttendance(this, 'Absent')">Absent</button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>3</td>
+          <td>Rahul</td>
+          <td class="status">Not Marked</td>
+          <td>
+            <button onclick="markAttendance(this, 'Present')">Present</button>
+            <button class="absent" onclick="markAttendance(this, 'Absent')">Absent</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
